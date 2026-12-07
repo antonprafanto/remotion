@@ -1,12 +1,13 @@
 import {cancelRender, continueRender, delayRender, staticFile} from 'remotion';
 
-// Plus Jakarta Sans (Tokotype, SIL OFL) & IBM Plex Mono (IBM, SIL OFL)
+// Plus Jakarta Sans (Tokotype, SIL OFL), IBM Plex Mono (IBM, SIL OFL), & Amiri Bold (Khaled Hosny / aliftype, SIL OFL 1.1).
 // Disimpan lokal di public/fonts supaya render berjalan deterministik tanpa koneksi internet.
 export const fontFamily = 'Plus Jakarta Sans';
 export const monoFamily = 'IBM Plex Mono';
+export const arabicFontFamily = 'Amiri';
 
 if (typeof document !== 'undefined') {
-	const handle = delayRender('Memuat font lokal (Plus Jakarta Sans & IBM Plex Mono)');
+	const handle = delayRender('Memuat font lokal (Plus Jakarta Sans, IBM Plex Mono & Amiri)');
 	Promise.all([
 		new FontFace(fontFamily, `url(${staticFile('fonts/PlusJakartaSans-latin.woff2')}) format('woff2')`, {
 			weight: '200 800',
@@ -17,6 +18,10 @@ if (typeof document !== 'undefined') {
 			style: 'normal',
 		}).load(),
 		new FontFace(monoFamily, `url(${staticFile('fonts/IBMPlexMono-700-latin.woff2')}) format('woff2')`, {
+			weight: '700',
+			style: 'normal',
+		}).load(),
+		new FontFace(arabicFontFamily, `url(${staticFile('fonts/Amiri-Bold.ttf')}) format('truetype')`, {
 			weight: '700',
 			style: 'normal',
 		}).load(),

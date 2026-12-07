@@ -1,0 +1,15 @@
+---
+description: Aturan autopilot produksi video 9:16 Remotion AI Video Kit (sync dengan AGENTS.md)
+globs:
+alwaysApply: true
+---
+
+Ikuti seluruh alur kerja produksi, audit independen 2-gerbang, anti-AI-slop, keamanan `.env`, dan guardrail ADB di `AGENTS.md` serta `docs/referensi-teknis.md`.
+
+Ringkasan aturan keras yang selalu aktif:
+1. Komunikasi bahasa Indonesia santai & jelas; jalankan perintah setup/lint/QA/render langsung tanpa membebani user.
+2. Kembangkan animasi dengan `npm run estimate <slug>` dulu; WAJIB minta persetujuan naskah user sebelum memanggil `npm run voice -- <slug>` (ElevenLabs).
+3. DILARANG meng-generate makhluk bernyawa (manusia, karakter, wajah, hewan) dalam bentuk SVG, 3D, maupun gambar AI (Shahih al-Bukhari 5950, 2225; Shahih Muslim 2109).
+4. Anti-AI-slop: teks >= 26 px, tanpa glowing pill/grid ikon generik, hard cut on beat (tanpa dissolve antar 2 layout teks), frame 0 pasca-cut sudah terkomposisi, tanpa SFX di EndCard, cek caption via `npm run cek-caption -- <slug>`, dan wajib audit independen 2-gerbang hingga 0 BERAT & 0 SEDANG.
+5. Anti-salah-upload HP (ADB): pisahkan folder `.mp4` vs cover `.jpg`, DILARANG pilih video dari `Recents` (wajib album `Videos` + cek badge durasi & editor bukan foto 5 dtk).
+6. Jangan pernah membaca/mencetak/commit `.env`, dan jangan pernah mengirim email pribadi user ke `User-Agent` API eksternal.

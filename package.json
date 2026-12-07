@@ -1,7 +1,7 @@
 {
-	"name": "ooohgt-tutorial",
-	"version": "1.0.0",
-	"description": "Starter kit & tutorial membuat video edukasi pendek 9:16 (Remotion + Three.js + ElevenLabs + ffmpeg)",
+	"name": "remotion-ai-video-kit",
+	"version": "1.1.0",
+	"description": "Starter kit video edukasi pendek 9:16 berbasis AI prompt (Remotion + Three.js + ElevenLabs + ffmpeg + QA + ADB)",
 	"private": true,
 	"license": "MIT",
 	"scripts": {
@@ -19,6 +19,8 @@
 		"voice:kata": "tsx scripts/voice-kata.mts",
 		"still": "remotion still",
 		"stills": "tsx scripts/stills.mts",
+		"cek-caption": "tsx scripts/qa/cek-caption.mts",
+		"sosmed": "tsx scripts/sosmed.mts",
 		"lint": "tsc --noEmit",
 		"final": "tsx scripts/render.mts",
 		"finish": "tsx scripts/finish.mts",

@@ -8,6 +8,7 @@ import type {Beat} from '../lib/beats';
 /**
  * Penutup ringkas (template retensi). Dipasang di ATAS visual terakhir yang tetap bergerak sampai
  * detik terakhir (tanpa memotong ke kartu hitam polos), disertai sumber & kredit wajib.
+ * Aturan audio: JANGAN memasang `<Sfx>` di atas kalimat penutup agar suara penutup terdengar bersih.
  * Pasangkan dengan `export const tail = 0.5` di script.ts agar durasi penutup rapat.
  */
 export const EndCard: FC<{

@@ -5,3 +5,5 @@ out/
 data-raw/
 public/footage/
 public/voice/
+__pycache__/
+*.pyc

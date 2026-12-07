@@ -9,10 +9,14 @@ export const FPS = 30;
 export const channel = {
 	/** Nama singkat untuk logotype (tanpa @). */
 	name: 'namachannel',
-	/** Handle media sosial untuk watermark & CTA. */
+	/** Handle media sosial untuk watermark, CTA, & carousel. */
 	handle: '@namachannel',
 	/** Jumlah huruf awal logotype yang diberi warna aksen kuning ("aha"). */
 	highlightPrefix: 4,
+	/** Tagline singkat untuk banner YouTube & sampul Facebook (`npm run sosmed`). */
+	tagline: 'Fakta singkat, dicek dari sumbernya.',
+	/** Daftar pilar topik untuk banner profil (`npm run sosmed`). */
+	topics: 'SAINS · KESEHATAN · TEKNOLOGI · EKONOMI · HUKUM',
 	/** Tahun hak cipta untuk metadata file MP4. */
 	copyrightYear: '2026',
 };
@@ -55,4 +59,7 @@ export const layout = {
 	safeTop: 170,
 	safeBottom: 1520,
 	safeRight: 960,
+	/** Pita potong 3:4 di grid profil Instagram & TikTok (teks sampul idealnya di y 300–1000). */
+	coverSafeTop: 240,
+	coverSafeBottom: 1680,
 };

@@ -1,6 +1,6 @@
 import type {CSSProperties, FC, ReactNode} from 'react';
 import {AbsoluteFill, Easing, Img, interpolate, staticFile} from 'remotion';
-import {monoFamily} from '../brand/fonts';
+import {arabicFontFamily, monoFamily} from '../brand/fonts';
 import {colors} from '../brand/theme';
 import {mix} from '../lib/anim';
 import {CameraRig} from '../three/CameraRig';
@@ -229,8 +229,8 @@ export const Foto: FC<{photo: Photo; zoom: number; focus: [number, number]; dim?
 
 // ---- Tipografi & anotasi editorial ----
 
-/** Tag solid bergaya cetak editorial (bukan pil kaca/bercahaya), muncul menyapu kiri -> kanan. */
-export const SolidTag: FC<{p: number; color: string; children: ReactNode; size?: number}> = ({p, color, children, size = 24}) =>
+/** Tag solid bergaya cetak editorial (bukan pil kaca/bercahaya; min. 26 px), muncul menyapu kiri -> kanan. */
+export const SolidTag: FC<{p: number; color: string; children: ReactNode; size?: number}> = ({p, color, children, size = 26}) =>
 	p <= 0.001 ? null : (
 		<span
 			style={{
@@ -388,3 +388,101 @@ export const Panah: FC<{x1: number; y1: number; x2: number; y2: number; p: numbe
 		</Kanvas>
 	);
 };
+
+// ---- Tag kekuatan bukti & kartu dalil Arab (Amiri lokal) ----
+
+export type JenisBukti = 'DATA RESMI' | 'KONSENSUS ILMIAH' | 'SATU STUDI' | 'IMBAUAN RESMI' | 'MASIH DIPERDEBATKAN';
+
+const WARNA_BUKTI: Record<JenisBukti, string> = {
+	'DATA RESMI': colors.aha,
+	'KONSENSUS ILMIAH': OK,
+	'SATU STUDI': colors.neutrino,
+	'IMBAUAN RESMI': colors.sun,
+	'MASIH DIPERDEBATKAN': RESMI,
+};
+
+/**
+ * Tag kekuatan bukti bergaya cetak editorial.
+ * Contoh: `<TagBukti p={p} jenis="IMBAUAN RESMI" lembaga="BMKG & BNPB · 2026" />`
+ */
+export const TagBukti: FC<{p: number; jenis: JenisBukti; lembaga?: string; y?: number; size?: number}> = ({
+	p,
+	jenis,
+	lembaga,
+	y = 262,
+	size = 26,
+}) => (
+	<Kepala p={p} tag={lembaga ? `${jenis} · ${lembaga}` : jenis} color={WARNA_BUKTI[jenis]} y={y} size={size} />
+);
+
+/**
+ * Kartu kutipan teks Arab (font mushaf Amiri lokal) + terjemahan resmi + rujukan surah/kitab hadis.
+ * Tetap bergaya editorial tegas (garis kiri emas, latar gelap tenang, tanpa pil bercahaya).
+ */
+export const KartuDalil: FC<{
+	p: number;
+	arab: string;
+	terjemah: string;
+	rujukan: string;
+	y?: number;
+	accent?: string;
+	arabicSize?: number;
+}> = ({p, arab, terjemah, rujukan, y = 420, accent = colors.gold, arabicSize = 48}) =>
+	p <= 0.001 ? null : (
+		<div
+			style={{
+				position: 'absolute',
+				left: 70,
+				right: 130,
+				top: y,
+				padding: '28px 32px',
+				borderRadius: 12,
+				background: 'rgba(10, 16, 34, 0.88)',
+				borderLeft: `6px solid ${accent}`,
+				borderTop: '1px solid rgba(244,241,234,0.14)',
+				borderRight: '1px solid rgba(244,241,234,0.14)',
+				borderBottom: '1px solid rgba(244,241,234,0.14)',
+				boxShadow: '0 14px 40px rgba(0,0,0,0.45)',
+				...riseIn(p, 14),
+			}}
+		>
+			<div
+				lang="ar"
+				dir="rtl"
+				style={{
+					fontFamily: arabicFontFamily,
+					fontSize: arabicSize,
+					fontWeight: 700,
+					lineHeight: 1.75,
+					color: '#F6E8C8',
+					textAlign: 'right',
+				}}
+			>
+				{arab}
+			</div>
+			<div
+				style={{
+					marginTop: 18,
+					fontSize: 30,
+					fontWeight: 600,
+					lineHeight: 1.42,
+					color: colors.ink,
+					textShadow: SHADOW,
+				}}
+			>
+				“{terjemah}”
+			</div>
+			<div
+				style={{
+					marginTop: 16,
+					fontFamily: MONO,
+					fontSize: 26,
+					fontWeight: 700,
+					letterSpacing: '0.04em',
+					color: accent,
+				}}
+			>
+				{rujukan}
+			</div>
+		</div>
+	);

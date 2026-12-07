@@ -3,7 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 // Antrean render: hanya SATU `npm run final` berjalan di satu waktu supaya RAM tidak habis.
-const LOCK = path.join(os.tmpdir(), 'ooohgt-tutorial-render.lock');
+const LOCK = path.join(os.tmpdir(), 'remotion-kit-render.lock');
 
 const hidup = (pid: number) => {
 	try {

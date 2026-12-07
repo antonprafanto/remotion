@@ -1,38 +1,42 @@
-# Bikin Video Edukasi 9:16 Cukup Pakai Prompt AI
+# Remotion AI Video Kit — Bikin Video Edukasi 9:16 Cukup Pakai Prompt AI
 
-Template siap pakai untuk membuat video edukasi pendek **TikTok / Instagram Reels / YouTube Shorts / Facebook Reels** — **cukup ngobrol dengan AI coding agent kamu** (Antigravity, Claude Code, Cursor, Codex, dll.).
+Template siap pakai untuk memproduksi video edukasi pendek **TikTok / Instagram Reels / YouTube Shorts / Facebook Reels** — **cukup ngobrol dengan AI coding agent kamu** (Antigravity, Claude Code, Cursor, Windsurf, Codex).
 
-Kamu **tidak perlu** jago coding atau setting terminal manual satu per satu. Semua skrip, template animasi 2D/3D, efek suara, dan panduan teknis sudah dibaca otomatis oleh AI dari repositori ini.
+Kamu **tidak perlu** jago coding atau setting terminal manual satu per satu. Seluruh alur produksi, standar anti-"AI slop", audit independen 2-gerbang, QA audio/video, hingga guardrail upload HP sudah tertanam di `AGENTS.md` & `CLAUDE.md` agar AI langsung mengeksekusinya.
+
+- **Landing Page & Prompt Builder:** https://antonprafanto.github.io/remotion/
+- **Panduan Autopilot AI:** [AGENTS.md](AGENTS.md) · [CLAUDE.md](CLAUDE.md)
+- **Referensi Teknis Lengkap:** [docs/referensi-teknis.md](docs/referensi-teknis.md)
 
 ---
 
 ## Yang Bisa Dikerjakan AI di Proyek Ini
-1. **Riset tren & sumber resmi** (jurnal, aturan pemerintah, data ilmiah terpercaya)
-2. **Cari footage gambar & video** yang aman untuk penggunaan komersial (Pexels / Wikimedia Commons) atau bikin ilustrasi/animasi sendiri
-3. **Menyusun naskah** yang padat, jelas, dan sinkron per kata
-4. **Mengedit video + bikin motion graphics 2D & 3D** otomatis (Remotion + Three.js)
-5. **Membuat narasi suara AI** (ElevenLabs) lengkap dengan efek suara & *auto-caption* per kata
-6. **Cek kualitas otomatis** (cek frame hitam, frame diam, dan audio standar `-14 LUFS`)
-7. **Menyiapkan caption 4 sosmed** (TikTok, IG, FB, YouTube) — sampai bantu kirim & jadwalkan lewat HP Android yang dicolok ke laptop
+1. **Riset tren & sumber primer** (data resmi lembaga, standar baku, jurnal ilmiah) lengkap dengan tag kekuatan bukti editorial (`DATA RESMI`, `KONSENSUS ILMIAH`, `IMBAUAN RESMI`).
+2. **Cari footage bebas komersial & adab visual** (Pexels / Wikimedia Commons) atau membuat ilustrasi editorial benda mati/diagram/3D WebGL tanpa makhluk bernyawa.
+3. **Menyusun naskah HTPC (Hook DNA #6)** yang padat, sinkron per kata, dengan markup `{tampil|ucap}` & dukungan **font mushaf Arab lokal `Amiri-Bold.ttf`** (`KartuDalil`).
+4. **Motion graphics 2D & 3D WebGL** otomatis (Remotion + Three.js + GLSL) dengan standar **anti-"AI slop"** (hard cut on beat, teks `>= 26 px`, anti frame beku).
+5. **Narasi ElevenLabs + simulasi gratis (`--estimate`)** lengkap dengan uji pelafalan (`npm run ucapan`), tambal per kata (`voice:kata`), dan 11 SFX sintesis bebas royalti.
+6. **QA otomatis & Audit Independen 2-Gerbang** (`lint`, `cek-caption`, `stills --debug`, `beku.py`, `audit.sh`, Whisper lokal, audio `-14 LUFS`, dan audit multi-agent hingga 0 temuan BERAT/SEDANG).
+7. **Paket sosmed, carousel turunan, upload HP (ADB) & loop performa 72 jam** — termasuk generator foto profil/banner (`npm run sosmed`), kerangka carousel IG 4:5 + TikTok Photo Mode, guardrail anti-salah-upload ADB (`scripts/hp.mjs`), dan template evaluasi retensi (`templates/performa/`).
 
 ---
 
 ## Cara Pakai (Tinggal Copy-Paste Prompt!)
 
 ### Langkah 1 — Buka Proyek di AI Editor
-1. Download / `git clone` repositori ini ke laptopmu.
-2. Buka foldernya menggunakan AI agent pilihanmu (**Antigravity**, **Claude Code**, **Cursor**, **Windsurf**, dll.).
+1. Download / `git clone https://github.com/antonprafanto/remotion.git` ke laptopmu.
+2. Buka foldernya di AI editor pilihanmu (**Antigravity**, **Claude Code**, **Cursor**, **Windsurf**, atau **Codex**).
 
 ### Langkah 2 — Minta AI Setup Laptopmu Otomatis
 Copy-paste prompt ini ke chat AI:
 
 ```text
-Tolong setup proyek ini di laptop saya sampai siap pakai.
-Cek dan pasang kebutuhan yang kurang (Node.js, ffmpeg, npm install, npm run setup).
+Tolong setup proyek ini di laptop saya sampai siap pakai sesuai AGENTS.md.
+Cek dan pasang kebutuhan yang kurang (Node.js, ffmpeg lengkap, npm install, npm run setup).
 Kalau nanti saya mau pakai suara ElevenLabs, jelaskan cara pasang API key ke file .env dengan aman.
 ```
 
-> **Belum punya API key ElevenLabs?** Tenang! Proyek ini tetap bisa jalan dan merender video penuh dalam **mode simulasi gratis** (`--estimate`), baru isi API key kalau sudah mau pakai suara AI sungguhan.
+> **Belum punya API key ElevenLabs?** Tenang! Proyek ini tetap bisa jalan dan merender video penuh dalam **mode simulasi gratis** (`npm run estimate <slug>`), baru isi API key kalau sudah mau pakai suara AI sungguhan.
 
 ### Langkah 3 — Minta AI Bikin Video Pertama Kamu
 Copy-paste prompt ini ke chat AI:
@@ -40,37 +44,40 @@ Copy-paste prompt ini ke chat AI:
 ```text
 Buatkan 1 video edukasi pendek tentang [TULIS TOPIK KAMU, atau ketik: "carikan 3 topik menarik yang lagi ramai di Indonesia"].
 
-Tolong ikuti alur proyek ini:
-1. Riset data & sumber primer yang valid.
-2. Susun draf naskah dulu dan minta persetujuan saya sebelum membuat suara ElevenLabs.
-3. Setelah saya setujui, buat visual/animasi 2D atau 3D-nya, cari footage bebas komersial kalau perlu, lalu cek hasil tampilannya (QA) sebelum render MP4 final.
-4. Sekalian buatkan judul & caption untuk TikTok, Instagram Reels, Facebook, dan YouTube Shorts.
+Tolong ikuti seluruh alur di AGENTS.md:
+1. Riset data & sumber primer yang valid + pasang tag kekuatan bukti yang tepat.
+2. Susun draf naskah HTPC (hook kuat di detik 0), lakukan audit naskah dulu, lalu minta persetujuan saya sebelum membuat suara ElevenLabs.
+3. Buat visual 2D atau 3D anti-"AI slop" tanpa makhluk bernyawa, cek pemenggalan caption (`npm run cek-caption`), QA stills/beku/audit, lalu lakukan audit independen sebelum render final `-14 LUFS` dan cover 3:4.
+4. Siapkan judul SEO YouTube, caption 4 sosmed (IG <= 2.200 karakter, maks 5 hashtag), dan ide komentar sematan yang aman.
 ```
 
 ---
 
 ## Kumpulan Prompt Praktis Lainnya
 
-Tinggal copy-paste sesuai kebutuhan:
-
 | Mau Ngapain? | Prompt ke AI |
 |---|---|
-| **Ganti nama channel / watermark** | *"Ganti branding channel di `src/brand/theme.ts` menjadi nama `@namachannelku`."* |
-| **Lihat contoh video yang sudah ada** | *"Jalankan pratinjau Remotion Studio (`npm run dev`) supaya saya bisa lihat contoh video `KertasA4` (2D) dan `CahayaMatahari` (3D)."* |
-| **Pakai gaya 3D sinematik** | *"Untuk video ini, pakai gaya 3D WebGL seperti contoh `cahaya-matahari`."* |
-| **Perbaiki 1 kata yang salah ucap** | *"Kata `[X]` di segmen `[Y]` kurang pas pengucapannya. Tolong tes beberapa variasi ejaan dulu (`npm run ucapan`), lalu perbaiki segmen/kata itu saja tanpa mengulang seluruh audio."* |
-| **Bantu upload lewat HP (Android)** | *"Saya sudah colok HP Android lewat kabel USB dengan USB Debugging aktif. Tolong kirim file video final ke HP dan bantu arahkan/otomatiskan upload & jadwal ke TikTok, IG, FB, dan YouTube."* |
+| **Audit independen naskah / video** | *"Jalankan audit independen (pakai agent terpisah) untuk video/naskah `[slug]` sebagai ahli animasi, content creator, motion designer, dan pengamat sosmed. Cek fakta, AI slop, Safe Zone, caption, dan klasifikasikan BERAT/SEDANG/RINGAN sampai 0 BERAT & 0 SEDANG."* |
+| **Ganti branding & buat aset profil sosmed** | *"Ganti branding channel di `src/brand/theme.ts` menjadi `@namachannelku`, lalu jalankan `npm run sosmed` untuk membuat foto profil, banner YouTube, sampul Facebook, dan watermark, plus cek `npm run lint`."* |
+| **Bikin carousel IG 4:5 & TikTok Photo Mode** | *"Dari bahan video `[slug]`, buatkan carousel 6–8 slide memakai `src/sosmed/carousel.tsx` (format IG 4:5 dan TikTok Photo Mode 9:16), render ke `out/carousel/`, dan siapkan caption-nya."* |
+| **Perbaiki 1 kata / singkatan salah ucap** | *"Kata `[X]` di segmen `[Y]` kurang pas pelafalannya. Tolong tes variasi ejaan dulu (`npm run ucapan`) biar saya dengar, lalu tambal kata itu saja (`npm run voice:kata`) tanpa mengulang seluruh audio."* |
+| **Upload & jadwalkan via HP Android (ADB)** | *"HP Android sudah tersambung USB Debugging. Kunci rotasi (`rotlock`), push MP4 ke `sdcard/Movies/remotion-kit/` dan cover ke `sdcard/Pictures/remotion-kit-cover/` lewat `scripts/hp.mjs`, siapkan caption ASCII (maks 5 hashtag), dan ikuti aturan anti-salah-upload di `AGENTS.md` (jangan pilih dari Recents!)."* |
+| **Evaluasi performa 48–72 jam** | *"Salin template `templates/performa/` ke `out/performa/`, bantu saya catat angka retensi 3 detik & % ditonton video terbaru, lalu bandingkan 3 teratas vs 3 terbawah untuk perbaikan topik & hook minggu depan."* |
 
 ---
 
-## Isi Singkat Folder (Untuk AI & Yang Ingin Ngoprek)
+## Isi Folder Utama
 
-- `CLAUDE.md` & `AGENTS.md` — Instruksi autopilot untuk AI agent kamu
-- `docs/referensi-teknis.md` — Rangkuman perintah & aturan teknis untuk AI
+- `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/remotion-kit.mdc` — Instruksi autopilot tersinkronisasi untuk semua AI editor
+- `docs/index.html` — Landing page interaktif + Prompt Builder (GitHub Pages)
+- `docs/referensi-teknis.md` — Rangkuman arsitektur, perintah CLI, QA, & troubleshooting
 - `src/videos/kertas-a4/` — Contoh jadi #1: animasi **Editorial 2D + SVG**
 - `src/videos/cahaya-matahari/` — Contoh jadi #2: animasi **3D WebGL Three.js**
-- `src/brand/theme.ts` — Pengaturan nama channel, warna, dan *safe zone*
-- `scripts/` — Otomasi suara ElevenLabs, `sfx-kit`, render `-14 LUFS`, QA, dan kontrol HP ADB
+- `src/kit/` — Komponen editorial anti-AI-slop (`SolidTag`, `TagBukti`, `KartuDalil`, `EndCard`, `Sfx`)
+- `src/sosmed/` — Generator profil channel (`npm run sosmed`) & kerangka carousel IG 4:5 / TikTok Photo Mode
+- `src/brand/` — Identitas channel, palet warna, Safe Zone + pita cover 3:4, & font lokal (`Plus Jakarta Sans`, `IBM Plex Mono`, `Amiri Bold`)
+- `scripts/` — Otomasi suara ElevenLabs, `sfx-kit`, render `-14 LUFS`, QA (`audit.sh`, `beku.py`, `cek-caption.mts`, `transkrip.py`), `lacak-layar-hp.py`, dan kontrol HP ADB (`hp.mjs`)
+- `templates/performa/` — Template CSV pelacak retensi & hipotesis DNA #6
 
 ---
 
@@ -94,5 +101,6 @@ Dasar larangannya dari hadits shahih:
 
 ---
 
-## Catatan Keamanan
-- **Jangan pernah** menulis atau menempel API key ElevenLabs langsung di chat publik/GitHub. Simpan hanya di file `.env` lokal (file `.env` otomatis diabaikan oleh `.gitignore`).
+## Lisensi & Keamanan
+- Kode starter kit berlisensi **MIT** (lihat [LICENSE](LICENSE)).
+- **Jangan pernah** menulis atau menempel API key ElevenLabs di chat publik/GitHub. Simpan hanya di file `.env` lokal (`.env` dan `out/` otomatis diabaikan `.gitignore`).

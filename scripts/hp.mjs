@@ -1,7 +1,8 @@
 // Kendali HP Android lewat ADB untuk unggah & jadwal sosmed. Perintah bisa dirangkai dengan token ";;".
-// Screenshot disimpan di %TEMP%\ooohgt-hp (bukan di proyek agar notifikasi pribadi tidak ikut ke Git).
-//   node scripts/hp.mjs shot [nama] [x y w h]   screenshot -> %TEMP%\ooohgt-hp\<nama>.png
-//   node scripts/hp.mjs push lokal sdcard/...   salin file ke HP
+// Screenshot disimpan di %TEMP%\remotion-kit-hp (bukan di proyek agar notifikasi pribadi tidak ikut ke Git).
+//   node scripts/hp.mjs shot [nama] [x y w h]   screenshot -> %TEMP%\remotion-kit-hp\<nama>.png
+//   node scripts/hp.mjs push lokal sdcard/...   salin file ke HP + refresh galeri (pisahkan folder video vs cover!)
+//   node scripts/hp.mjs rotlock | rotfree       kunci/bebaskan rotasi portrait sebelum & sesudah sesi upload
 //   node scripts/hp.mjs ui [regex]              daftar elemen UI + koordinat [cx,cy]
 //   node scripts/hp.mjs tap x y | tapt regex [n] | long x y [ms] | swipe x1 y1 x2 y2 [ms]
 //   node scripts/hp.mjs key KEYCODE... | type "teks" | typef file.txt | wait ms | app paket | cur
@@ -11,7 +12,7 @@ import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-const OUT = path.join(os.tmpdir(), 'ooohgt-hp');
+const OUT = path.join(os.tmpdir(), 'remotion-kit-hp');
 mkdirSync(OUT, {recursive: true});
 const CHOCO_FF = 'C:\\ProgramData\\chocolatey\\bin\\ffmpeg.exe';
 const FF = process.env.FFMPEG || (existsSync(CHOCO_FF) ? CHOCO_FF : 'ffmpeg');
@@ -125,6 +126,22 @@ function type(text) {
 	console.log(`type ${text.length} karakter`);
 }
 
+function pushFile(localPath, remoteRaw) {
+	if (!existsSync(localPath)) throw new Error(`file lokal tidak ditemukan: ${localPath}`);
+	const remote = `/${remoteRaw.replace(/^\/+/, '')}`;
+	const ext = path.extname(localPath).toLowerCase();
+	if ((ext === '.jpg' || ext === '.jpeg' || ext === '.png') && /\/Movies\//i.test(remote)) {
+		console.warn('PERINGATAN ANTI-SALAH-UPLOAD: gambar cover sebaiknya dipisah ke sdcard/Pictures/<folder-cover>/, jangan dicampur di sdcard/Movies/ bersama .mp4!');
+	}
+	if ((ext === '.mp4' || ext === '.mov') && /\/Pictures\//i.test(remote)) {
+		console.warn('PERINGATAN: file video sebaiknya ditaruh di sdcard/Movies/<folder-video>/ agar langsung muncul di album Videos.');
+	}
+	const dir = path.posix.dirname(remote);
+	sh(`mkdir -p '${dir}'`);
+	console.log(adb(['push', localPath, remote]).toString().trim());
+	sh(`am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d 'file://${remote}' >/dev/null 2>&1 || true`);
+}
+
 let argv = process.argv.slice(2);
 if (argv[0] === 'run') {
 	const tokens = readFileSync(argv[1], 'utf8').trim().split(/\s+/);
@@ -155,7 +172,9 @@ for (const [c, ...a] of cmds) {
 		case 'app': sh(`monkey -p ${a[0]} -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1`); console.log(`app ${a[0]}`); break;
 		case 'px': for (let k = 0; k + 1 < a.length; k += 2) console.log(`px ${a[k]},${a[k + 1]} = ${pixel(a[k], a[k + 1]).join('/')}`); break;
 		case 'expect': await expect(Number(a[0]), Number(a[1]), a.slice(2, 5).map(Number), Number(a[5] ?? 30)); break;
-		case 'push': console.log(adb(['push', a[0], `/${a[1].replace(/^\/+/, '')}`]).toString().trim()); break;
+		case 'push': pushFile(a[0], a[1]); break;
+		case 'rotlock': sh('wm user-rotation lock 0'); console.log('rotlock portrait ON'); break;
+		case 'rotfree': sh('wm user-rotation free'); console.log('rotfree auto-rotate ON'); break;
 		case 'back': sh('input keyevent 4'); console.log('back'); break;
 		case 'open': sh(`am start -a android.intent.action.VIEW -d '${a[0]}'${a[1] ? ` -p ${a[1]}` : ''} >/dev/null`); console.log(`open ${a[0]}`); break;
 		case 'cur': console.log(sh("dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | head -2").trim()); break;

@@ -6,8 +6,30 @@
 	<title>Remotion AI Video Kit — Bikin Video Edukasi 9:16 Cukup Pakai Prompt</title>
 	<meta
 		name="description"
-		content="Template siap pakai untuk bikin video edukasi pendek TikTok, Instagram Reels, Facebook, dan YouTube Shorts cukup lewat prompt AI (Antigravity, Claude Code, Cursor, Codex)."
+		content="Template siap pakai untuk bikin video edukasi pendek TikTok, Instagram Reels, Facebook, dan YouTube Shorts cukup lewat prompt AI (Antigravity, Claude Code, Cursor, Windsurf, Codex)."
 	/>
+	<link rel="canonical" href="https://antonprafanto.github.io/remotion/" />
+	<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+	<meta property="og:type" content="website" />
+	<meta property="og:locale" content="id_ID" />
+	<meta property="og:site_name" content="Remotion AI Video Kit" />
+	<meta property="og:url" content="https://antonprafanto.github.io/remotion/" />
+	<meta property="og:title" content="Remotion AI Video Kit — Bikin Video Edukasi 9:16 Cukup Pakai Prompt" />
+	<meta
+		property="og:description"
+		content="Starter kit AI prompt-first untuk video edukasi 9:16: riset sumber primer, 2D SVG & 3D WebGL anti-AI-slop, suara ElevenLabs, audit independen 2-gerbang, carousel, & upload HP via ADB."
+	/>
+	<meta property="og:image" content="https://antonprafanto.github.io/remotion/assets/og-card.png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content="Remotion AI Video Kit — contoh hasil render 2D Editorial dan 3D WebGL 9:16" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="Remotion AI Video Kit — Bikin Video Edukasi 9:16 Cukup Pakai Prompt" />
+	<meta
+		name="twitter:description"
+		content="Bikin video edukasi pendek 9:16 cukup pakai prompt AI: 2D SVG, 3D WebGL, audio -14 LUFS, audit 2-gerbang, carousel, & guardrail upload HP."
+	/>
+	<meta name="twitter:image" content="https://antonprafanto.github.io/remotion/assets/og-card.png" />
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 	<link
@@ -660,17 +682,28 @@
 		}
 
 		.journal-image {
-			height: 240px;
+			position: relative;
+			height: 336px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			padding: 16px;
 			border: var(--line);
 			border-radius: 110px 110px 25px 25px;
-			background: var(--pale-violet);
+			background:
+				radial-gradient(circle at 20% 20%, rgba(100, 52, 223, 0.12), transparent 55%),
+				repeating-linear-gradient(0deg, transparent, transparent 23px, rgba(100, 52, 223, 0.08) 24px),
+				repeating-linear-gradient(90deg, transparent, transparent 23px, rgba(100, 52, 223, 0.08) 24px),
+				var(--pale-violet);
 			box-shadow: 5px 5px 0 var(--violet);
 			overflow: hidden;
 		}
 
 		.journal:nth-child(2) .journal-image {
-			background: #141a2e;
-			border-radius: 50% 50% 50% 20px;
+			background:
+				radial-gradient(circle at 75% 25%, rgba(255, 120, 197, 0.2), transparent 55%),
+				#141a2e;
+			border-radius: 46px 46px 46px 20px;
 			box-shadow: 5px 5px 0 var(--pink);
 		}
 
@@ -678,12 +711,52 @@
 			background: var(--pale-mint);
 			border-radius: 28px 95px 28px 28px;
 			box-shadow: 5px 5px 0 var(--amber);
+			padding: 0;
 		}
 
 		.journal-image svg {
 			width: 100%;
 			height: 100%;
 			display: block;
+		}
+
+		.preview-phone {
+			position: relative;
+			height: 100%;
+			aspect-ratio: 9 / 16;
+			border: var(--line);
+			border-radius: 20px;
+			background: #070b17;
+			box-shadow: 5px 5px 0 var(--outline);
+			overflow: hidden;
+		}
+
+		.preview-phone video {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			display: block;
+		}
+
+		.preview-badge {
+			position: absolute;
+			bottom: 12px;
+			right: 12px;
+			z-index: 3;
+			padding: 4px 10px;
+			border: var(--detail);
+			border-radius: 999px;
+			background: var(--amber);
+			color: var(--outline);
+			font-size: 11px;
+			font-weight: 800;
+			letter-spacing: 0.04em;
+			box-shadow: 2px 2px 0 var(--outline);
+			pointer-events: none;
+		}
+
+		.journal:nth-child(2) .preview-badge {
+			background: var(--mint);
 		}
 
 		.journal-copy {
@@ -924,6 +997,11 @@
 			color: var(--white);
 		}
 
+		[hidden],
+		.topic-input-row[hidden] {
+			display: none !important;
+		}
+
 		.topic-input-row {
 			display: flex;
 			gap: 10px;
@@ -985,7 +1063,7 @@
 
 		.quote-grid {
 			display: grid;
-			grid-template-columns: repeat(3, minmax(0, 1fr));
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 			align-items: stretch;
 			gap: 26px;
 			margin-top: 34px;
@@ -1006,6 +1084,10 @@
 		}
 
 		.quote:nth-child(3) {
+			box-shadow: 6px 6px 0 var(--mint);
+		}
+
+		.quote:nth-child(4) {
 			box-shadow: 6px 6px 0 var(--pink);
 		}
 
@@ -1027,6 +1109,10 @@
 
 		.quote:nth-child(3) .quote-badge {
 			background: var(--mint);
+		}
+
+		.quote:nth-child(4) .quote-badge {
+			background: var(--pink);
 		}
 
 		.quote h3 {
@@ -1574,12 +1660,12 @@
 			<div class="about-reading">
 				<p>
 					Biasanya kalau menyuruh AI bikin video dari nol, hasilnya berantakan: timing teks tidak pas suara,
-					teks ketutup tombol TikTok, animasi membeku, atau kuota ElevenLabs terbuang percuma.
+					teks ketutup tombol TikTok, animasi terasa "AI slop", frame membeku, atau kuota ElevenLabs terbuang percuma.
 				</p>
 				<p>
-					Di repositori ini, file <strong>CLAUDE.md</strong> dan <strong>AGENTS.md</strong> menjadi otak autopilot
-					untuk AI coding agent kamu. Begitu folder dibuka, AI langsung paham cara riset, menyusun naskah
-					yang sinkron per kata lewat <code>beat()</code>, mengecek Safe Zone, hingga merender MP4 berkualitas tinggi.
+					Di repositori ini, file <strong>AGENTS.md</strong>, <strong>CLAUDE.md</strong>, dan aturan <strong>Cursor</strong>
+					disinkronkan penuh sebagai otak autopilot. Begitu folder dibuka, AI paham cara riset sumber primer,
+					sinkronisasi kata lewat <code>beat()</code>, audit independen 2-gerbang, cek Safe Zone &amp; cover 3:4, hingga render MP4 <code>-14 LUFS</code>.
 				</p>
 			</div>
 		</section>
@@ -1601,8 +1687,8 @@
 							<path d="M23.5 23.5L31 31" stroke-linecap="round" />
 						</svg>
 					</div>
-					<h3>1. Riset Tren &amp; Sumber Primer</h3>
-					<p>AI mencari topik relevan dan memverifikasi angka ke dokumen resmi atau jurnal ilmiah, bukan mengarang fakta.</p>
+					<h3>1. Riset Sumber Primer &amp; Tag Bukti</h3>
+					<p>AI memverifikasi angka ke dokumen resmi atau jurnal ilmiah, memasang <code>TagBukti</code> (DATA RESMI / IMBAUAN RESMI), &amp; menjaga privasi.</p>
 				</article>
 
 				<article class="feature">
@@ -1613,7 +1699,7 @@
 						</svg>
 					</div>
 					<h3>2. Footage Komersial &amp; Adab Visual</h3>
-					<p>Mencari aset Pexels/Wikimedia yang aman secara lisensi, atau menggambar diagram benda mati/alam tanpa makhluk bernyawa.</p>
+					<p>Mencari aset Pexels/Wikimedia bebas lisensi, lacak layar HP (<code>lacak-layar-hp.py</code>), atau diagram benda mati tanpa makhluk bernyawa.</p>
 				</article>
 
 				<article class="feature">
@@ -1622,8 +1708,8 @@
 							<path d="M7 10H29M7 18H23M7 26H19" stroke-linecap="round" />
 						</svg>
 					</div>
-					<h3>3. Naskah HTPC &amp; Markup Ucapan</h3>
-					<p>Struktur Hook-Tension-Payoff padat, lengkap dengan markup <code>{tampil|ucap}</code> supaya caption rapi &amp; ejaan TTS pas.</p>
+					<h3>3. Naskah HTPC, Dalil Arab &amp; Ucapan</h3>
+					<p>Struktur Hook DNA #6, markup <code>{tampil|ucap}</code>, cek halaman caption, serta font Arab lokal <code>Amiri</code> (<code>KartuDalil</code>).</p>
 				</article>
 
 				<article class="feature">
@@ -1633,8 +1719,8 @@
 							<path d="M18 5V18L30 12M18 18L6 12" />
 						</svg>
 					</div>
-					<h3>4. Motion Graphics 2D &amp; 3D WebGL</h3>
-					<p>Diagram SVG editorial dan scene 3D Three.js + shader GLSL yang seluruh animasinya otomatis mengikuti ketukan kata.</p>
+					<h3>4. Motion 2D, 3D WebGL &amp; Carousel</h3>
+					<p>Diagram editorial anti-"AI slop", Three.js + GLSL, paket profil channel (<code>npm run sosmed</code>), plus turunan carousel IG 4:5 &amp; TikTok.</p>
 				</article>
 
 				<article class="feature">
@@ -1644,7 +1730,7 @@
 						</svg>
 					</div>
 					<h3>5. Suara ElevenLabs + Simulasi Gratis</h3>
-					<p>Bisa latihan full render gratis pakai mode <code>--estimate</code> sebelum memakai kredit ElevenLabs dan bedah per kata.</p>
+					<p>Latihan full render gratis pakai <code>--estimate</code>, uji singkatan dengan telinga (<code>ucapan</code>), tambal 1 kata (<code>voice:kata</code>), &amp; Whisper lokal.</p>
 				</article>
 
 				<article class="feature">
@@ -1654,8 +1740,8 @@
 							<path d="M15 27H21" stroke-linecap="round" />
 						</svg>
 					</div>
-					<h3>6. QA Otomatis &amp; Upload HP (ADB)</h3>
-					<p>Cek Safe Zone, deteksi frame beku/hitam, normalisasi audio <code>-14 LUFS</code>, hingga kirim file + caption ke HP via USB.</p>
+					<h3>6. Audit 2-Gerbang, ADB &amp; Loop 72 Jam</h3>
+					<p>Audit independen multi-agent, QA <code>beku.py</code> &amp; <code>-14 LUFS</code>, guardrail anti-salah-upload HP, hingga template evaluasi retensi.</p>
 				</article>
 			</div>
 		</section>
@@ -1672,63 +1758,76 @@
 			<div class="journal-grid">
 				<article class="journal">
 					<div class="journal-image">
-						<svg viewBox="0 0 360 240" fill="none">
-							<rect width="360" height="240" fill="#f1ebff" />
-							<path d="M0 40H360M0 80H360M0 120H360M0 160H360M0 200H360M60 0V240M120 0V240M180 0V240M240 0V240M300 0V240" stroke="#dfd4fb" stroke-width="1.5" />
-							<rect x="86" y="44" width="198" height="142" rx="10" fill="#252b3a" />
-							<rect x="78" y="36" width="198" height="142" rx="10" fill="#fffdf5" stroke="#252b3a" stroke-width="3.5" />
-							<line x1="177" y1="36" x2="177" y2="178" stroke="#252b3a" stroke-width="3" />
-							<line x1="177" y1="107" x2="276" y2="107" stroke="#252b3a" stroke-width="3" />
-							<rect x="226" y="107" width="50" height="35" fill="#ffd05b" stroke="#252b3a" stroke-width="2.5" />
-							<text x="128" y="114" text-anchor="middle" font-family="Host Grotesk, sans-serif" font-weight="800" font-size="24" fill="#252b3a">A1</text>
-							<text x="251" y="130" text-anchor="middle" font-family="Host Grotesk, sans-serif" font-weight="800" font-size="14" fill="#252b3a">A4</text>
-						</svg>
+						<span class="preview-badge">RENDER ASLI · 2D</span>
+						<div class="preview-phone">
+							<video
+								autoplay
+								muted
+								loop
+								playsinline
+								preload="metadata"
+								poster="assets/kertas-a4-poster.jpg"
+								aria-label="Pratinjau video hasil render Kertas A4 2D Editorial"
+							>
+								<source src="assets/kertas-a4-preview.mp4" type="video/mp4" />
+							</video>
+						</div>
 					</div>
 					<div class="journal-copy">
 						<span class="journal-tag">Contoh #1 · Editorial 2D + SVG</span>
 						<h3>Kenapa Kertas A4 Ukurannya 210 × 297 mm?</h3>
-						<p class="journal-description">Animasi lipat kertas A0 → A4, rumus rasio 1 : √2, grafik perbandingan, dan efek suara sintesis.</p>
+						<p class="journal-description">Cuplikan render asli: animasi lipat kertas A0 → A4, rumus rasio 1 : √2, caption per kata, dan SFX sintesis.</p>
 						<div class="journal-meta"><code>src/videos/kertas-a4/</code></div>
 					</div>
 				</article>
 
 				<article class="journal">
 					<div class="journal-image">
-						<svg viewBox="0 0 360 240" fill="none">
-							<rect width="360" height="240" fill="#141a2e" />
-							<circle cx="70" cy="48" r="2.5" fill="#fffdf5" />
-							<circle cx="290" cy="44" r="3" fill="#ffd05b" />
-							<circle cx="310" cy="180" r="2" fill="#9bf1cd" />
-							<circle cx="110" cy="96" r="46" fill="#ffd05b" stroke="#fffdf5" stroke-width="3" />
-							<circle cx="256" cy="152" r="28" fill="#6434df" stroke="#9bf1cd" stroke-width="3" />
-							<path d="M150 110L224 140" stroke="#ffd05b" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round" />
-							<circle cx="195" cy="128" r="7" fill="#ff78c5" />
-						</svg>
+						<span class="preview-badge">RENDER ASLI · 3D</span>
+						<div class="preview-phone">
+							<video
+								autoplay
+								muted
+								loop
+								playsinline
+								preload="metadata"
+								poster="assets/cahaya-matahari-poster.jpg"
+								aria-label="Pratinjau video hasil render Cahaya Matahari 3D WebGL"
+							>
+								<source src="assets/cahaya-matahari-preview.mp4" type="video/mp4" />
+							</video>
+						</div>
 					</div>
 					<div class="journal-copy">
 						<span class="journal-tag">Contoh #2 · 3D WebGL Three.js</span>
 						<h3>Cahaya Matahari Butuh 8 Menit 19 Detik</h3>
-						<p class="journal-description">Matahari &amp; planet prosedural GLSL, berkas foton 3D, kamera mengorbit, serta label proyeksi 3D→2D.</p>
+						<p class="journal-description">Cuplikan render asli: Matahari &amp; Bumi prosedural GLSL, berkas foton 3D, PostFX, serta tipografi editorial.</p>
 						<div class="journal-meta"><code>src/videos/cahaya-matahari/</code></div>
 					</div>
 				</article>
 
 				<article class="journal">
 					<div class="journal-image">
-						<svg viewBox="0 0 360 240" fill="none">
-							<rect width="360" height="240" fill="#e9fff5" />
-							<rect x="64" y="48" width="232" height="146" rx="18" fill="#252b3a" />
-							<rect x="56" y="40" width="232" height="146" rx="18" fill="#ffffff" stroke="#252b3a" stroke-width="3.5" />
-							<rect x="76" y="62" width="90" height="24" rx="8" fill="#9bf1cd" stroke="#252b3a" stroke-width="2.5" />
-							<rect x="76" y="102" width="188" height="16" rx="6" fill="#f1ebff" stroke="#252b3a" stroke-width="2" />
-							<rect x="76" y="130" width="140" height="16" rx="6" fill="#ffd05b" stroke="#252b3a" stroke-width="2" />
+						<svg viewBox="0 0 360 336" fill="none" role="img" aria-label="Diagram alur mode simulasi gratis, cek caption, dan audit independen">
+							<rect width="360" height="336" fill="#e9fff5" />
+							<rect x="46" y="34" width="276" height="270" rx="22" fill="#252b3a" />
+							<rect x="38" y="26" width="276" height="270" rx="22" fill="#ffffff" stroke="#252b3a" stroke-width="3.5" />
+							<rect x="58" y="48" width="128" height="28" rx="10" fill="#ffd05b" stroke="#252b3a" stroke-width="2.5" />
+							<text x="122" y="67" text-anchor="middle" font-family="Host Grotesk, sans-serif" font-weight="800" font-size="13" fill="#252b3a">MODE GRATIS</text>
+							<rect x="58" y="92" width="236" height="44" rx="12" fill="#f1ebff" stroke="#252b3a" stroke-width="2.5" />
+							<text x="72" y="119" font-family="ui-monospace, monospace" font-weight="700" font-size="13" fill="#252b3a">1. npm run estimate</text>
+							<rect x="58" y="148" width="236" height="44" rx="12" fill="#fffdf5" stroke="#252b3a" stroke-width="2.5" />
+							<text x="72" y="175" font-family="ui-monospace, monospace" font-weight="700" font-size="13" fill="#252b3a">2. npm run cek-caption</text>
+							<rect x="58" y="204" width="236" height="48" rx="12" fill="#9bf1cd" stroke="#252b3a" stroke-width="2.5" />
+							<text x="72" y="233" font-family="Host Grotesk, sans-serif" font-weight="800" font-size="14" fill="#252b3a">✓ Audit: 0 BERAT · 0 SEDANG</text>
+							<text x="176" y="278" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-weight="700" font-size="12" fill="#253044">Validasi dulu sebelum keluar kredit TTS</text>
 						</svg>
 					</div>
 					<div class="journal-copy">
-						<span class="journal-tag">Hemat Kredit · Mode Simulasi</span>
-						<h3>Uji Animasi Gratis Sebelum Pakai ElevenLabs</h3>
-						<p class="journal-description">AI otomatis membangun timeline estimasi dulu untuk memvalidasi durasi &amp; layout sebelum membuat audio.</p>
-						<div class="journal-meta"><code>npm run estimate &lt;slug&gt;</code></div>
+						<span class="journal-tag">Hemat Kredit · QA + Audit</span>
+						<h3>Simulasi Gratis &amp; Audit Sebelum Render</h3>
+						<p class="journal-description">AI menguji timeline estimasi, pemenggalan caption, &amp; audit 2-gerbang dulu agar kredit ElevenLabs tidak terbuang.</p>
+						<div class="journal-meta"><code>npm run estimate &amp;&amp; cek-caption</code></div>
 					</div>
 				</article>
 			</div>
@@ -1781,8 +1880,11 @@
 					<button class="pill-btn" type="button" data-prompt-kind="setup" aria-pressed="true">1. Setup Laptop</button>
 					<button class="pill-btn" type="button" data-prompt-kind="create2d" aria-pressed="false">2. Bikin Video (2D)</button>
 					<button class="pill-btn" type="button" data-prompt-kind="create3d" aria-pressed="false">3. Bikin Video (3D)</button>
-					<button class="pill-btn" type="button" data-prompt-kind="brand" aria-pressed="false">4. Ganti Nama Channel</button>
-					<button class="pill-btn" type="button" data-prompt-kind="adb" aria-pressed="false">5. Upload via HP</button>
+					<button class="pill-btn" type="button" data-prompt-kind="audit" aria-pressed="false">4. Audit Independen</button>
+					<button class="pill-btn" type="button" data-prompt-kind="brand" aria-pressed="false">5. Branding &amp; Sosmed</button>
+					<button class="pill-btn" type="button" data-prompt-kind="carousel" aria-pressed="false">6. Bikin Carousel</button>
+					<button class="pill-btn" type="button" data-prompt-kind="adb" aria-pressed="false">7. Upload via HP</button>
+					<button class="pill-btn" type="button" data-prompt-kind="performa" aria-pressed="false">8. Evaluasi 72 Jam</button>
 				</div>
 
 				<div class="topic-input-row" id="topicRow" hidden>
@@ -1816,31 +1918,41 @@
 
 		<div class="quote-grid">
 			<article class="quote">
-				<span class="quote-badge">Hemat Kredit</span>
-				<h3>Persetujuan Sebelum Suara AI</h3>
+				<span class="quote-badge">Hemat Kredit &amp; Kualitas</span>
+				<h3>ACC Naskah + Audit 2-Gerbang</h3>
 				<p>
-					AI akan menguji animasi dengan <code>npm run estimate</code> (gratis) dan selalu meminta persetujuanmu pada naskah
-					sebelum memanggil API ElevenLabs.
+					AI menguji animasi dengan <code>npm run estimate</code> (gratis), wajib minta persetujuan sebelum memanggil ElevenLabs,
+					serta menjalankan audit independen anti-"AI slop" hingga <strong>0 BERAT &amp; 0 SEDANG</strong>.
 				</p>
-				<div class="quote-foot">Aman untuk akun ElevenLabs gratis maupun berbayar</div>
+				<div class="quote-foot">Cek <code>lint</code> · <code>cek-caption</code> · <code>beku.py</code> · <code>audit.sh</code></div>
 			</article>
 
 			<article class="quote">
-				<span class="quote-badge">Keamanan</span>
-				<h3>API Key Tetap Pribadi</h3>
+				<span class="quote-badge">Keamanan &amp; Privasi</span>
+				<h3>API Key &amp; Data Pribadi Aman</h3>
 				<p>
-					Aturan di <code>CLAUDE.md</code> &amp; <code>AGENTS.md</code> melarang AI membaca/mencetak isi <code>.env</code>, dan file
-					<code>.env</code> otomatis diabaikan GitHub.
+					<code>AGENTS.md</code> &amp; <code>CLAUDE.md</code> melarang AI membaca/mencetak <code>.env</code>, menaruh screenshot HP
+					di folder Temp OS, memburamkan wajah/pelat (UU PDP), dan melarang pengiriman email pribadi di <code>User-Agent</code>.
 				</p>
-				<div class="quote-foot">Aman saat kolaborasi &amp; fork repo</div>
+				<div class="quote-foot">Aman untuk kolaborasi, fork publik, &amp; riset API</div>
 			</article>
 
 			<article class="quote">
-				<span class="quote-badge">Prinsip Syariat</span>
+				<span class="quote-badge">Guardrail Upload HP</span>
+				<h3>Anti-Salah-Upload di 4 Platform</h3>
+				<p>
+					<code>scripts/hp.mjs</code> memisahkan folder video vs cover, mengunci rotasi (<code>rotlock</code>), melarang pemilihan
+					dari <code>Recents</code> (wajib album <code>Videos</code> + cek badge durasi &amp; editor bukan foto 5 dtk), serta membatasi maks 5 hashtag.
+				</p>
+				<div class="quote-foot">Mencegah salah unggah cover <code>.jpg</code> atau salah akun IG</div>
+			</article>
+
+			<article class="quote">
+				<span class="quote-badge">Prinsip Syariat &amp; Font Arab</span>
 				<h3>Jangan Generate Makhluk Bernyawa</h3>
 				<p>
-					Dalam Islam, membuat gambar makhluk bernyawa (manusia/hewan) dilarang. AI diarahkan memakai benda mati, diagram, grafik,
-					tumbuhan, dan fenomena alam.
+					Dalam Islam, membuat gambar makhluk bernyawa (manusia/hewan) dilarang. AI memakai benda mati, diagram, grafik,
+					tumbuhan, dan fenomena alam — plus sudah tersedia font mushaf lokal <code>Amiri</code> (<code>KartuDalil</code>).
 				</p>
 				<div class="arabic-box" lang="ar">
 					إِنَّ أَشَدَّ النَّاسِ عَذَابًا عِنْدَ اللَّهِ يَوْمَ الْقِيَامَةِ الْمُصَوِّرُونَ
@@ -1878,6 +1990,23 @@
 					<p>
 						AI bisa mencari aset bebas komersial (Pexels / Wikimedia Commons) sekaligus mencatat kreditnya ke layar penutup.
 						Untuk upload, jika HP Android tersambung kabel USB (USB Debugging aktif), <code>scripts/hp.mjs</code> membantu kirim MP4 + caption ke HP.
+					</p>
+				</details>
+				<details>
+					<summary>Bagaimana agar hasil videonya tidak terlihat seperti "AI slop"?</summary>
+					<p>
+						Aturan anti-"AI slop" sudah tertanam di <code>AGENTS.md</code>: dilarang memakai pil bercahaya atau grid ikon generik,
+						wajib <em>hard cut on beat</em> (tanpa <em>double exposure</em> antar layout teks), ukuran teks minimal <code>26 px</code>,
+						cek pemenggalan caption via <code>npm run cek-caption</code>, serta <strong>audit independen 2-gerbang</strong> oleh agent
+						terpisah hingga 0 temuan BERAT &amp; 0 SEDANG.
+					</p>
+				</details>
+				<details>
+					<summary>Apakah bisa bikin carousel, banner profil channel, dan kutipan teks Arab?</summary>
+					<p>
+						Bisa. Jalankan <code>npm run sosmed</code> untuk otomatis merender foto profil, banner YouTube, sampul Facebook, dan
+						watermark sesuai <code>src/brand/theme.ts</code>. Ada pula <code>src/sosmed/carousel.tsx</code> untuk slide IG 4:5 &amp;
+						TikTok Photo Mode, font lokal <code>Amiri-Bold.ttf</code> + komponen <code>KartuDalil</code>, serta <code>templates/performa/</code> untuk evaluasi 72 jam.
 					</p>
 				</details>
 				<details>
@@ -1961,9 +2090,10 @@
 						<h3>Repositori</h3>
 						<ul>
 							<li><a href="https://github.com/antonprafanto/remotion" target="_blank" rel="noopener noreferrer">GitHub Repo</a></li>
-							<li><a href="https://github.com/antonprafanto/remotion/blob/main/CLAUDE.md" target="_blank" rel="noopener noreferrer">CLAUDE.md</a></li>
 							<li><a href="https://github.com/antonprafanto/remotion/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer">AGENTS.md</a></li>
+							<li><a href="https://github.com/antonprafanto/remotion/blob/main/CLAUDE.md" target="_blank" rel="noopener noreferrer">CLAUDE.md</a></li>
 							<li><a href="https://github.com/antonprafanto/remotion/blob/main/docs/referensi-teknis.md" target="_blank" rel="noopener noreferrer">Referensi Teknis</a></li>
+							<li><a href="https://github.com/antonprafanto/remotion/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Lisensi MIT</a></li>
 						</ul>
 					</div>
 					<div>
@@ -1992,23 +2122,24 @@
 			placeholder: '',
 			hint: 'Jalankan pertama kali setelah membuka folder proyek di AI editor.',
 			build: () =>
-`Tolong setup proyek ini di laptop saya sampai siap pakai.
-Cek dan pasang kebutuhan yang kurang (Node.js, ffmpeg, npm install, npm run setup).
-Kalau nanti saya mau pakai suara ElevenLabs, jelaskan cara pasang API key ke file .env dengan aman.`
+`Tolong setup proyek ini di laptop saya sampai siap pakai sesuai AGENTS.md.
+Cek dan pasang kebutuhan yang kurang (Node.js, ffmpeg lengkap dengan loudnorm, npm install, npm run setup).
+Kalau nanti saya mau pakai suara ElevenLabs, jelaskan cara pasang API key ke file .env dengan aman tanpa membaca isi .env.`
 		},
 		create2d: {
 			hasInput: true,
 			placeholder: 'Contoh: Kenapa ban pesawat diisi nitrogen? (kosongkan agar AI cari topik tren)',
-			hint: 'AI akan riset sumber primer, tulis naskah HTPC, minta ACC sebelum ElevenLabs, lalu render MP4 2D.',
+			hint: 'AI riset sumber primer, audit naskah dulu, minta ACC sebelum ElevenLabs, QA anti-AI-slop, lalu render MP4 2D.',
 			build: (val) => {
 				const topic = val.trim() || 'carikan 3 topik menarik yang lagi ramai di Indonesia lalu tunggu saya pilih';
 				return `Buatkan 1 video edukasi pendek bergaya Editorial 2D (seperti contoh src/videos/kertas-a4) tentang: ${topic}.
 
-Tolong ikuti semua aturan di CLAUDE.md:
-1. Riset data & sumber primer yang valid.
-2. Jangan pernah meng-generate gambar/ilustrasi makhluk bernyawa (manusia/hewan). Gunakan diagram, benda mati, peta, atau tumbuhan.
-3. Susun draf naskah dulu dan uji pakai mode gratis (npm run estimate), lalu minta persetujuan saya sebelum membuat suara ElevenLabs.
-4. Setelah saya setujui, buat suara, QA tampilannya (lint, stills --debug, beku.py), render MP4 final, dan siapkan caption untuk TikTok, IG, FB, & YouTube Shorts.`;
+Tolong ikuti seluruh aturan di AGENTS.md:
+1. Riset data & sumber primer resmi, pasang TagBukti editorial, dan jaga privasi (blur wajah/pelat/nama).
+2. Jangan pernah meng-generate makhluk bernyawa (manusia/hewan) — pakai diagram, benda mati, peta, atau tumbuhan (dan KartuDalil bila ada kutipan Arab).
+3. Susun draf naskah HTPC (hook kuat di detik 0), lakukan audit naskah Gerbang 1, uji gratis lewat npm run estimate, lalu minta persetujuan saya sebelum memanggil ElevenLabs.
+4. Setelah ACC, bangun adegan anti-"AI slop" (teks >= 26 px, hard cut on beat, tanpa SFX di EndCard), jalankan npm run lint, npm run cek-caption, stills --debug, beku.py, audit.sh, dan audit independen hingga 0 BERAT & 0 SEDANG.
+5. Render MP4 final (-14 LUFS) + cover aman pita 3:4, lalu siapkan judul SEO YouTube, caption 4 sosmed (IG <= 2.200 karakter, maks 5 hashtag), dan komentar sematan yang aman.`;
 			}
 		},
 		create3d: {
@@ -2019,33 +2150,87 @@ Tolong ikuti semua aturan di CLAUDE.md:
 				const topic = val.trim() || 'fenomena sains atau antariksa yang memicu rasa oh gitu ternyata';
 				return `Buatkan 1 video edukasi pendek bergaya 3D WebGL Three.js (seperti contoh src/videos/cahaya-matahari) tentang: ${topic}.
 
-Ikuti aturan di CLAUDE.md:
-1. Riset sumber ilmiah/resmi terlebih dahulu.
+Ikuti seluruh aturan di AGENTS.md:
+1. Riset sumber ilmiah/resmi terlebih dahulu dan pasang TagBukti editorial.
 2. Visual 3D hanya memakai objek tak bernyawa (planet, benda, diagram ruang, partikel cahaya).
-3. Minta persetujuan naskah dulu sebelum memanggil API ElevenLabs.
-4. Lakukan QA stills + render MP4 final (-14 LUFS) dan buatkan caption 4 sosmed.`;
+3. Audit naskah Gerbang 1 dan minta persetujuan saya dulu sebelum memanggil API ElevenLabs.
+4. Lakukan QA lengkap (lint, cek-caption, stills --debug, beku.py, audit.sh, audit independen 0 BERAT/SEDANG), render MP4 final (-14 LUFS) + cover pita 3:4, dan buatkan caption 4 sosmed (maks 5 hashtag).`;
+			}
+		},
+		audit: {
+			hasInput: true,
+			placeholder: 'Contoh: kertas-a4 (tulis slug folder di src/videos/)',
+			hint: 'Menjalankan audit independen (multi-agent) agar bebas AI slop, salah fakta, & teks terpotong UI.',
+			build: (val) => {
+				const slug = val.trim() || '<slug-video>';
+				return `Tolong jalankan audit independen (gunakan subagent/agent baru yang tidak menulis videonya) untuk proyek "${slug}" sebagai ahli animasi, content creator, ahli motion graphic, dan pengamat sosial media sesuai AGENTS.md.
+
+Yang wajib diperiksa:
+1. Akurasi fakta vs sumber primer, kelengkapan poin penting, privasi/merek, dan larangan makhluk bernyawa.
+2. Visual anti-"AI slop" (tanpa glowing pill/grid ikon generik, teks >= 26 px, hard cut on beat, anti frame beku via beku.py, Safe Zone & pita cover 3:4, tanpa SFX di EndCard).
+3. Pemenggalan caption (npm run cek-caption -- ${slug}), pelafalan singkatan, serta judul SEO & caption 4 sosmed.
+4. Ekstrak frame dari MP4 pakai ffmpeg (jangan jalankan render Remotion baru saat audit). Klasifikasikan temuan BERAT / SEDANG / RINGAN, perbaiki, lalu audit ulang sampai 0 BERAT & 0 SEDANG.`;
 			}
 		},
 		brand: {
 			hasInput: true,
 			placeholder: 'Contoh: @faktasingkat',
-			hint: 'Otomatis mengubah watermark, logo EndCard, dan metadata MP4 di src/brand/theme.ts.',
+			hint: 'Mengubah tema di src/brand/theme.ts sekaligus merender foto profil, banner YT, sampul FB, & watermark.',
 			build: (val) => {
-				const handle = val.trim() || '@namachannelku';
+				const raw = val.trim() || '@namachannelku';
+				const handle = raw.startsWith('@') ? raw : '@' + raw;
 				const clean = handle.replace(/^@/, '');
-				return `Tolong ganti branding channel di src/brand/theme.ts menjadi nama "${clean}" dan handle "${handle.startsWith('@') ? handle : '@' + handle}".
-Setelah diubah, jalankan npm run lint dan cek pratinjau frame 0 (npm run stills) untuk memastikan watermark tampil rapi.`;
+				return `Tolong ganti branding channel di src/brand/theme.ts menjadi nama "${clean}" dan handle "${handle}" (sesuaikan juga tagline dan topics bila perlu).
+Setelah diubah:
+1. Jalankan npm run lint.
+2. Jalankan npm run sosmed untuk membuat paket aset profil (foto profil 1080x1080, banner YouTube, sampul Facebook, watermark YouTube, dan pratinjau area amannya di out/sosmed/cek/).
+3. Cek pratinjau frame 0 (npm run stills) untuk memastikan watermark tampil rapi.`;
+			}
+		},
+		carousel: {
+			hasInput: true,
+			placeholder: 'Contoh: kertas-a4 (slug video sumber)',
+			hint: 'Turunan murah dari bahan video yang sama: slide IG 4:5 (1080x1350) + TikTok Photo Mode (1080x1920).',
+			build: (val) => {
+				const slug = val.trim() || '<slug-video>';
+				return `Dari bahan data dan visual video "${slug}", buatkan carousel turunan 6–8 slide memakai kerangka src/sosmed/carousel.tsx.
+Tolong:
+1. Gunakan gaya editorial yang sama (teks >= 26 px, tanpa AI slop, tanpa makhluk bernyawa, sumber tampil di Footer).
+2. Render 2 format sekaligus: Instagram 4:5 (1080x1350) dan TikTok Photo Mode (1080x1920) ke out/carousel/${slug}/.
+3. Siapkan teks alt, urutan slide, dan caption versi IG & TikTok (maks 5 hashtag).`;
 			}
 		},
 		adb: {
 			hasInput: false,
 			placeholder: '',
-			hint: 'Untuk HP Android yang sudah dicolok kabel USB dengan USB Debugging aktif.',
+			hint: 'Dilengkapi guardrail anti-salah-upload (pisah folder video vs cover & larangan pilih dari Recents).',
 			build: () =>
 `Saya sudah menyambungkan HP Android ke laptop lewat kabel USB dengan USB Debugging aktif.
-Tolong cek koneksi dengan adb devices, kirim video MP4 & cover terbaru dari folder out/ ke galeri HP lewat scripts/hp.mjs, siapkan caption versi ASCII, dan bantu proses upload/jadwal ke TikTok, Instagram Reels, Facebook, dan YouTube Shorts.`
+Tolong bantu proses upload & jadwal ke TikTok, Instagram Reels, Facebook, dan YouTube Shorts lewat scripts/hp.mjs dengan aturan ketat di AGENTS.md:
+1. Cek adb devices lalu kunci rotasi layar (node scripts/hp.mjs rotlock).
+2. Push video ke sdcard/Movies/remotion-kit/ dan cover terpisah ke sdcard/Pictures/remotion-kit-cover/ (tanpa leading slash di Git Bash).
+3. Siapkan caption ASCII murni (IG <= 2.200 karakter, maks 5 hashtag) dan nyalakan label AI bila memakai suara AI.
+4. WAJIB ANTI-SALAH-UPLOAD: DILARANG memilih video dari Recents — pindah ke album Videos, pastikan ada badge durasi (0:xx/1:xx), dan pastikan di editor IG bukan foto diam 5 detik (tanpa banner Explore audio).
+5. Setelah selesai, jalankan node scripts/hp.mjs rotfree.`
+		},
+		performa: {
+			hasInput: false,
+			placeholder: '',
+			hint: 'Loop evaluasi 48–72 jam pasca-tayang berdasarkan data TikTok Studio, YouTube Studio, & IG Insights.',
+			build: () =>
+`Tolong bantu saya jalankan evaluasi performa 48–72 jam sesuai templates/performa/README.md dan AGENTS.md:
+1. Jika folder out/performa/ belum ada, salin template kartu.csv, metrik.csv, dan retensi.csv dari templates/performa/.
+2. Minta saya angka terbaru (tahan 3 detik, % ditonton, share, simpan, follow, kata kunci pencarian) lalu catat ke CSV.
+3. Bandingkan 3 video teratas vs 3 terbawah per lapis funnel (Engagement vs Authority), evaluasi patokan tahan 3 detik (>= 60% lolos, < 45% rombak hook), dan usulkan 3 ide topik + eksperimen hook berikutnya.`
 		}
 	};
+
+	if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		document.querySelectorAll('.preview-phone video').forEach((v) => {
+			v.removeAttribute('autoplay');
+			v.pause();
+		});
+	}
 
 	let activeKind = 'setup';
 	const buttons = document.querySelectorAll('[data-prompt-kind]');

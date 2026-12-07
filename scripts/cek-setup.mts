@@ -47,9 +47,12 @@ if (!ver) {
 }
 
 // 4. Aset lokal (font & sfx)
-const fontsOk = existsSync('public/fonts/PlusJakartaSans-latin.woff2') && existsSync('public/fonts/IBMPlexMono-700-latin.woff2');
-if (fontsOk) ok('font lokal siap di public/fonts/');
-else bad('font lokal belum lengkap di public/fonts/', 'pastikan file font dari repo tutorial ada di public/fonts/');
+const fontsOk =
+	existsSync('public/fonts/PlusJakartaSans-latin.woff2') &&
+	existsSync('public/fonts/IBMPlexMono-700-latin.woff2') &&
+	existsSync('public/fonts/Amiri-Bold.ttf');
+if (fontsOk) ok('font lokal siap di public/fonts/ (Plus Jakarta Sans, IBM Plex Mono, Amiri Bold)');
+else bad('font lokal belum lengkap di public/fonts/', 'pastikan PlusJakartaSans, IBMPlexMono, dan Amiri-Bold.ttf ada di public/fonts/');
 
 const sfxCount = existsSync('public/sfx') ? readdirSync('public/sfx').filter((f) => f.endsWith('.wav')).length : 0;
 if (sfxCount >= 11) ok(`kit SFX siap (${sfxCount} file .wav di public/sfx/)`);
